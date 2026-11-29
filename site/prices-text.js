@@ -9,7 +9,7 @@ window.KL_PRICE_TEXT = {
     fullNote: "Hausa, Yoruba, Igbo and Amharic use Kyro's strongest voice, so courses in these languages cost more.",
     orgTitle: "For organizations", orgLead: "Organizations pay per learner, per course: the price of one course. No subscription and no setup fee.",
     special: "For every 50 learners, 10 more learners at half price.", example: "Example: 60 learners, 1 course each: {total}.",
-    pay: "Paying online opens soon. Organizations can write to info@koachlearn.com to start now."
+    pay: "Paying online opens soon. Organizations can write to koachlearn@gmail.com to start now."
   },
   es: {
     nav: "Precios", back: "Todos los cursos", title: "Precios de los cursos", lead: "Cada curso viene con Kyro, un tutor que habla contigo en tu idioma, paso a paso. Pagas por curso. No hay suscripción.",
@@ -20,7 +20,7 @@ window.KL_PRICE_TEXT = {
     fullNote: "El hausa, el yoruba, el igbo y el amárico usan la voz más potente de Kyro, por eso los cursos en estos idiomas cuestan más.",
     orgTitle: "Para organizaciones", orgLead: "Las organizaciones pagan por estudiante y por curso: el precio de un curso. Sin suscripción y sin cuota de inicio.",
     special: "Por cada 50 estudiantes, 10 estudiantes más a mitad de precio.", example: "Ejemplo: 60 estudiantes, 1 curso cada uno: {total}.",
-    pay: "El pago en línea abre pronto. Las organizaciones pueden escribir a info@koachlearn.com para empezar ya."
+    pay: "El pago en línea abre pronto. Las organizaciones pueden escribir a koachlearn@gmail.com para empezar ya."
   },
   fr: {
     nav: "Prix", back: "Tous les cours", title: "Prix des cours", lead: "Chaque cours est accompagné de Kyro, un tuteur qui vous parle dans votre langue, pas à pas. Vous payez par cours. Il n'y a pas d'abonnement.",
@@ -31,7 +31,7 @@ window.KL_PRICE_TEXT = {
     fullNote: "Le haoussa, le yoruba, l'igbo et l'amharique utilisent la voix la plus performante de Kyro : les cours dans ces langues coûtent donc plus cher.",
     orgTitle: "Pour les organisations", orgLead: "Les organisations paient par apprenant et par cours : le prix d'un cours. Sans abonnement et sans frais d'installation.",
     special: "Pour 50 apprenants, 10 apprenants de plus à moitié prix.", example: "Exemple : 60 apprenants, 1 cours chacun : {total}.",
-    pay: "Le paiement en ligne ouvre bientôt. Les organisations peuvent écrire à info@koachlearn.com pour commencer dès maintenant."
+    pay: "Le paiement en ligne ouvre bientôt. Les organisations peuvent écrire à koachlearn@gmail.com pour commencer dès maintenant."
   },
   ar: {
     nav: "الأسعار", back: "كل الدورات", title: "أسعار الدورات", lead: "كل دورة تأتي مع Kyro، معلّم يتحدث معك بلغتك خطوة بخطوة. تدفع لكل دورة، ولا يوجد اشتراك.",
@@ -42,7 +42,7 @@ window.KL_PRICE_TEXT = {
     fullNote: "تستخدم الهوسا واليوروبا والإيغبو والأمهرية أقوى صوت لدى Kyro، لذلك تكلّف الدورات بهذه اللغات أكثر.",
     orgTitle: "للمؤسسات", orgLead: "تدفع المؤسسات لكل متعلّم ولكل دورة: سعر دورة واحدة. بلا اشتراك وبلا رسوم بدء.",
     special: "لكل 50 متعلّمًا، 10 متعلّمين إضافيين بنصف السعر.", example: "مثال: 60 متعلّمًا، دورة واحدة لكل منهم: {total}.",
-    pay: "يُفتح الدفع عبر الإنترنت قريبًا. يمكن للمؤسسات مراسلة info@koachlearn.com للبدء الآن."
+    pay: "يُفتح الدفع عبر الإنترنت قريبًا. يمكن للمؤسسات مراسلة koachlearn@gmail.com للبدء الآن."
   },
   sw: {
     nav: "Bei", back: "Kozi zote", title: "Bei za kozi", lead: "Kila kozi inakuja na Kyro, mwalimu anayeongea nawe kwa lugha yako, hatua moja moja. Unalipa kwa kila kozi. Hakuna usajili wa kila mwezi.",
@@ -53,7 +53,7 @@ window.KL_PRICE_TEXT = {
     fullNote: "Kihausa, Kiyoruba, Kiigbo na Kiamhari vinatumia sauti yenye nguvu zaidi ya Kyro, kwa hiyo kozi za lugha hizi zinagharimu zaidi.",
     orgTitle: "Kwa mashirika", orgLead: "Mashirika yanalipa kwa kila mwanafunzi, kwa kila kozi: bei ya kozi moja. Hakuna usajili wala ada ya kuanza.",
     special: "Kwa kila wanafunzi 50, wanafunzi 10 zaidi kwa nusu bei.", example: "Mfano: wanafunzi 60, kozi 1 kila mmoja: {total}.",
-    pay: "Malipo ya mtandaoni yanafunguliwa hivi karibuni. Mashirika yanaweza kuandika kwa info@koachlearn.com kuanza sasa."
+    pay: "Malipo ya mtandaoni yanafunguliwa hivi karibuni. Mashirika yanaweza kuandika kwa koachlearn@gmail.com kuanza sasa."
   },
   ha: {
     nav: "Farashi", back: "Duk kwasa-kwasai", title: "Farashin kwasa-kwasai", lead: "Kowane kwas yana zuwa da Kyro, malami da ke magana da kai a harshenka, mataki-mataki. Kana biya ne a kan kowane kwas. Babu biyan wata-wata.",
@@ -64,7 +64,7 @@ window.KL_PRICE_TEXT = {
     fullNote: "Hausa, Yarbanci, Igbo da Amharik suna amfani da muryar Kyro mafi ƙarfi, don haka kwasa-kwasai a waɗannan harsunan sun fi tsada.",
     orgTitle: "Ga ƙungiyoyi", orgLead: "Ƙungiyoyi suna biya ne a kan kowane ɗalibi, a kan kowane kwas: farashin kwas ɗaya. Babu biyan wata-wata kuma babu kuɗin farawa.",
     special: "A kan kowane ɗalibai 50, ƙarin ɗalibai 10 a rabin farashi.", example: "Misali: ɗalibai 60, kwas 1 kowanne: {total}.",
-    pay: "Biya ta intanet za ta buɗe nan ba da jimawa ba. Ƙungiyoyi za su iya rubuta wa info@koachlearn.com don farawa yanzu."
+    pay: "Biya ta intanet za ta buɗe nan ba da jimawa ba. Ƙungiyoyi za su iya rubuta wa koachlearn@gmail.com don farawa yanzu."
   },
   am: {
     nav: "ዋጋዎች", back: "ሁሉም ኮርሶች", title: "የኮርስ ዋጋዎች", lead: "እያንዳንዱ ኮርስ ከKyro ጋር ይመጣል፤ Kyro በቋንቋዎ ደረጃ በደረጃ የሚያናግርዎ አስተማሪ ነው። የሚከፍሉት በኮርስ ነው። ወርሃዊ ምዝገባ የለም።",
@@ -75,7 +75,7 @@ window.KL_PRICE_TEXT = {
     fullNote: "ሃውሳ፣ ዮሩባ፣ ኢግቦ እና አማርኛ የKyroን ጠንካራ ድምፅ ስለሚጠቀሙ፣ በእነዚህ ቋንቋዎች ያሉ ኮርሶች ዋጋቸው ከፍ ያለ ነው።",
     orgTitle: "ለድርጅቶች", orgLead: "ድርጅቶች ለእያንዳንዱ ተማሪ በኮርስ ይከፍላሉ፦ የአንድ ኮርስ ዋጋ። ወርሃዊ ምዝገባም የመጀመሪያ ክፍያም የለም።",
     special: "ለእያንዳንዱ 50 ተማሪዎች፣ 10 ተጨማሪ ተማሪዎች በግማሽ ዋጋ።", example: "ምሳሌ፦ 60 ተማሪዎች፣ እያንዳንዳቸው 1 ኮርስ፦ {total}።",
-    pay: "የመስመር ላይ ክፍያ በቅርቡ ይከፈታል። ድርጅቶች አሁን ለመጀመር ወደ info@koachlearn.com መጻፍ ይችላሉ።"
+    pay: "የመስመር ላይ ክፍያ በቅርቡ ይከፈታል። ድርጅቶች አሁን ለመጀመር ወደ koachlearn@gmail.com መጻፍ ይችላሉ።"
   },
   yo: {
     nav: "Iye owó", back: "Gbogbo ẹ̀kọ́", title: "Iye owó ẹ̀kọ́", lead: "Ẹ̀kọ́ kọ̀ọ̀kan wá pẹ̀lú Kyro, olùkọ́ tí ó ń bá ọ sọ̀rọ̀ ní èdè rẹ, ní ìgbésẹ̀ kọ̀ọ̀kan. O ń sanwó fún ẹ̀kọ́ kọ̀ọ̀kan. Kò sí owó oṣooṣù.",
@@ -86,7 +86,7 @@ window.KL_PRICE_TEXT = {
     fullNote: "Hausa, Yorùbá, Igbo àti Amharic ń lo ohùn Kyro tó lágbára jùlọ, nítorí náà ẹ̀kọ́ ní àwọn èdè wọ̀nyí wọ́n jù.",
     orgTitle: "Fún àwọn àjọ", orgLead: "Àwọn àjọ ń sanwó fún akẹ́kọ̀ọ́ kọ̀ọ̀kan, fún ẹ̀kọ́ kọ̀ọ̀kan: iye owó ẹ̀kọ́ kan. Kò sí owó oṣooṣù, kò sì sí owó ìbẹ̀rẹ̀.",
     special: "Fún gbogbo akẹ́kọ̀ọ́ 50, akẹ́kọ̀ọ́ 10 mìíràn ní ìdajì owó.", example: "Àpẹẹrẹ: akẹ́kọ̀ọ́ 60, ẹ̀kọ́ 1 fún ẹnì kọ̀ọ̀kan: {total}.",
-    pay: "Sísanwó lórí ayélujára yóò ṣí láìpẹ́. Àwọn àjọ lè kọ̀wé sí info@koachlearn.com láti bẹ̀rẹ̀ báyìí."
+    pay: "Sísanwó lórí ayélujára yóò ṣí láìpẹ́. Àwọn àjọ lè kọ̀wé sí koachlearn@gmail.com láti bẹ̀rẹ̀ báyìí."
   },
   ig: {
     nav: "Ọnụahịa", back: "Ọmụmụ ihe niile", title: "Ọnụahịa ọmụmụ ihe", lead: "Ọmụmụ ihe ọ bụla na-abịa na Kyro, onye nkuzi na-agwa gị okwu n'asụsụ gị, nzọụkwụ n'otu n'otu. Ị na-akwụ ụgwọ maka ọmụmụ ihe ọ bụla. Enweghị ndebanye aha kwa ọnwa.",
@@ -97,7 +97,7 @@ window.KL_PRICE_TEXT = {
     fullNote: "Hausa, Yoruba, Igbo na Amharic na-eji olu Kyro kachasị ike, ya mere ọmụmụ ihe n'asụsụ ndị a dị oke ọnụ karịa.",
     orgTitle: "Maka òtù", orgLead: "Òtù na-akwụ ụgwọ maka onye mmụta ọ bụla, maka ọmụmụ ihe ọ bụla: ọnụahịa otu ọmụmụ ihe. Enweghị ndebanye aha kwa ọnwa, enweghịkwa ụgwọ mbido.",
     special: "Maka ndị mmụta 50 ọ bụla, ndị mmụta 10 ọzọ na ọkara ọnụahịa.", example: "Ọmụmaatụ: ndị mmụta 60, otu ọmụmụ ihe nke ọ bụla: {total}.",
-    pay: "Ịkwụ ụgwọ n'ịntanetị ga-emeghe n'oge na-adịghị anya. Òtù nwere ike ide na info@koachlearn.com ịmalite ugbu a."
+    pay: "Ịkwụ ụgwọ n'ịntanetị ga-emeghe n'oge na-adịghị anya. Òtù nwere ike ide na koachlearn@gmail.com ịmalite ugbu a."
   },
   pt: {
     nav: "Preços", back: "Todos os cursos", title: "Preços dos cursos", lead: "Cada curso vem com o Kyro, um tutor que fala com você no seu idioma, passo a passo. Você paga por curso. Não há assinatura.",
@@ -108,6 +108,6 @@ window.KL_PRICE_TEXT = {
     fullNote: "Hauçá, iorubá, igbo e amárico usam a voz mais forte do Kyro, por isso os cursos nesses idiomas custam mais.",
     orgTitle: "Para organizações", orgLead: "As organizações pagam por aluno, por curso: o preço de um curso. Sem assinatura e sem taxa de adesão.",
     special: "A cada 50 alunos, mais 10 alunos pela metade do preço.", example: "Exemplo: 60 alunos, 1 curso cada: {total}.",
-    pay: "O pagamento on-line abre em breve. As organizações podem escrever para info@koachlearn.com para começar já."
+    pay: "O pagamento on-line abre em breve. As organizações podem escrever para koachlearn@gmail.com para começar já."
   }
 };
