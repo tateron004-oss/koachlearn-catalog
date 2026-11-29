@@ -1,0 +1,99 @@
+// The prices page: what a Koach Learn course with Kyro costs where the reader lives, in the language of their course, and what organizations pay.
+// The amounts are Kyro's own price lists (agrinexus nexus/billing/course-plans.js, 29 Nov 2026), in the currency's smallest unit. Change both together.
+(() => {
+  const LISTS = {"1|any|USD":{"course1":1900,"course3":5400,"course10":17900,"year":19900},"2|mini|USD":{"course1":900,"course3":2500,"course10":8000,"year":9900},"2|full|USD":{"course1":1900,"course3":5400,"course10":17900,"year":19900},"3|full|USD":{"course1":1900,"course3":5400,"course10":17900,"year":19900},"3|mini|USD":{"course1":900,"course3":2500,"course10":8000,"year":8000},"3|mini|NGN":{"course1":1140000,"course3":3200000,"course10":10650000,"year":10650000},"3|full|NGN":{"course1":2470000,"course3":6950000,"course10":22900000,"year":22900000},"3|mini|KES":{"course1":109000,"course3":308000,"course10":1025000,"year":1025000},"3|full|KES":{"course1":236000,"course3":667000,"course10":2225000,"year":2225000}};
+  const FULL_VOICE = new Set(["ha", "yo", "ig", "am"]); // Hausa, Yoruba, Igbo and Amharic use Kyro's full voice model, and are priced on it
+  const REGIONS = ["l1", "l2", "ng", "ke", "l3"];
+  const PLANS = ["course1", "course3", "course10", "year"];
+  const COUNT = { course1: 1, course3: 3, course10: 10, year: 0 };
+  const LANGS = window.KL_LANGS, WORDS = window.KL_PRICE_TEXT;
+  const byCode = Object.fromEntries(LANGS.map(l => [l.code, l]));
+  const $ = id => document.getElementById(id);
+  const store = { get: k => { try { return localStorage.getItem(k); } catch (_) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} } };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  const state = { lang: "en", region: "l1", courseLang: "en" };
+  const w = () => WORDS[state.lang] || WORDS.en;
+
+  function listKey(region, courseLang) {
+    const cls = FULL_VOICE.has(courseLang) ? "full" : "mini";
+    if (region === "l1") return "1|any|USD";
+    if (region === "l2") return `2|${cls}|USD`;
+    if (region === "ng") return `3|${cls}|NGN`;
+    if (region === "ke") return `3|${cls}|KES`;
+    return `3|${cls}|USD`;
+  }
+  function money(minor, currency) {
+    const value = minor / 100;
+    const whole = Number.isInteger(value);
+    // written the way Kyro says prices: $19, ₦11,400, KSh 1,090 (the same digits in every language, so a price reads the same on the page and in Kyro's answer)
+    const number = value.toLocaleString("en-US", { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: 2 });
+    const sign = { USD: "$", NGN: "₦", KES: "KSh " }[currency] || `${currency} `;
+    return `${sign}${number}`;
+  }
+
+  function readHash() {
+    const p = new URLSearchParams(location.hash.slice(1));
+    const lang = p.get("lang"); if (lang && byCode[lang]) state.lang = lang;
+    const region = p.get("where"); if (region && REGIONS.includes(region)) state.region = region;
+    const course = p.get("course"); state.courseLang = course && byCode[course] ? course : state.lang;
+  }
+  function writeHash() {
+    const p = new URLSearchParams({ lang: state.lang, where: state.region });
+    if (state.courseLang !== state.lang) p.set("course", state.courseLang);
+    history.replaceState(null, "", "#" + p.toString());
+  }
+
+  function render() {
+    const W = w();
+    const L = byCode[state.lang];
+    document.documentElement.lang = state.lang;
+    document.documentElement.dir = L.rtl ? "rtl" : "ltr";
+    document.title = `${W.title} · Koach Learn`;
+    $("title").textContent = W.title;
+    $("lead").textContent = W.lead;
+    $("back").textContent = W.back;
+    $("back").href = `./#lang=${state.lang}`;
+    $("home").href = `./#lang=${state.lang}`;
+    $("whereLabel").textContent = W.where;
+    $("courseLabel").textContent = W.courseLang;
+    $("where").innerHTML = REGIONS.map(r => `<option value="${r}">${esc(W.regions[r])}</option>`).join("");
+    $("where").value = state.region;
+    $("course").innerHTML = LANGS.map(l => `<option value="${l.code}" lang="${l.code}">${esc(l.name)}</option>`).join("");
+    $("course").value = state.courseLang;
+    $("lang").value = state.lang;
+
+    const key = listKey(state.region, state.courseLang);
+    const list = LISTS[key];
+    const currency = key.split("|")[2];
+    $("plans").innerHTML = PLANS.map(id => {
+      const each = COUNT[id] > 1 ? `<small>${esc(W.each.replace("{p}", money(currency === "USD" ? Math.round(list[id] / COUNT[id]) : Math.round(list[id] / COUNT[id] / 100) * 100, currency)))}</small>` : "";
+      return `<div class="plan"><h3>${esc(W.plans[id])}</h3><p class="amount">${esc(money(list[id], currency))}</p>${each}</div>`;
+    }).join("");
+    $("includesTitle").textContent = W.includesTitle;
+    $("includes").innerHTML = W.includes.map(line => `<li>${esc(line)}</li>`).join("");
+    $("fullNote").textContent = W.fullNote;
+    $("fullNote").hidden = state.region === "l1"; // (in Level 1 every language costs the same)
+
+    $("orgTitle").textContent = W.orgTitle;
+    $("orgLead").textContent = W.orgLead;
+    $("special").textContent = W.special;
+    const total = 50 * list.course1 + 10 * Math.round(list.course1 / 2);
+    $("example").textContent = W.example.replace("{total}", money(total, currency));
+    $("pay").textContent = W.pay;
+    writeHash();
+  }
+
+  function start() {
+    $("lang").innerHTML = LANGS.map(l => `<option value="${l.code}" lang="${l.code}">${esc(l.name)}</option>`).join("");
+    const saved = store.get("kl-cat-lang");
+    if (saved && byCode[saved]) state.lang = saved;
+    readHash();
+    if (!new URLSearchParams(location.hash.slice(1)).get("where")) state.region = state.lang === "sw" ? "ke" : ["ha", "yo", "ig"].includes(state.lang) ? "ng" : state.region;
+    $("lang").addEventListener("change", e => { const was = state.lang; state.lang = e.target.value; if (state.courseLang === was) state.courseLang = state.lang; store.set("kl-cat-lang", state.lang); render(); });
+    $("where").addEventListener("change", e => { state.region = e.target.value; render(); });
+    $("course").addEventListener("change", e => { state.courseLang = e.target.value; render(); });
+    render();
+  }
+  start();
+})();

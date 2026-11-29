@@ -57,7 +57,33 @@ html[dir="rtl"] #q { padding: 12px 14px 12px 44px; }
 .soon { font-size: 18px; padding: 24px 0; }
 .foot { max-width: 1200px; margin: 0 auto; padding: 16px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
 
+.navlink { margin-inline-start: auto; color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; padding: 10px 6px; }
+
+.prices { max-width: 900px; }
+.prices h1 { font-size: 28px; margin: 8px 0 10px; }
+.prices h2 { font-size: 20px; margin: 28px 0 10px; }
+.backlink { color: var(--muted); }
+.lead { font-size: 18px; max-width: 62ch; }
+.pickers { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0; }
+.pickers label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; flex: 1 1 260px; min-width: 0; }
+.pickers select { font: inherit; font-weight: 400; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); min-height: 48px; max-width: 100%; }
+.plans { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+.plan { padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+.plan h3 { font-size: 16px; margin: 0 0 6px; }
+.plan .amount { font-size: 28px; font-weight: 700; margin: 0; color: var(--brand); font-variant-numeric: tabular-nums; }
+.plan small { color: var(--muted); }
+.includes { padding-inline-start: 20px; }
+.includes li { margin: 6px 0; }
+.note { color: var(--muted); }
+.org { margin-top: 28px; padding: 18px; border: 2px solid var(--brand); border-radius: 14px; background: var(--card); }
+.org h2 { margin-top: 0; }
+.special { font-size: 18px; font-weight: 700; }
+.pay { margin-top: 24px; font-weight: 600; }
+
 @media (max-width: 520px) {
+  .prices h1 { font-size: 24px; }
+  .plan .amount { font-size: 24px; }
+  .plans { grid-template-columns: 1fr 1fr; }
   .grid { grid-template-columns: 1fr; }
   .intro h1, .chooser h1 { font-size: 22px; }
   .chooser-grid { grid-template-columns: 1fr 1fr; }

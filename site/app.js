@@ -63,6 +63,9 @@
     $("clear").setAttribute("aria-label", t("clear"));
     $("more").textContent = t("more");
     $("signin").textContent = t("signin");
+    // the prices page, in the same language
+    const prices = $("pricesLink");
+    if (prices && window.KL_PRICE_TEXT) { prices.textContent = (window.KL_PRICE_TEXT[state.lang] || window.KL_PRICE_TEXT.en).nav; prices.href = `prices.html#lang=${state.lang}`; }
     $("lang").value = state.lang;
   }
 

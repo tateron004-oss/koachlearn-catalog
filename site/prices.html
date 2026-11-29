@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course prices · Koach Learn</title>
+  <meta name="description" content="What a Koach Learn course with Kyro, a voice tutor in your language, costs where you live, and what organizations pay.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./" id="home">Koach&nbsp;Learn</a>
+    <label class="langpick">
+      <span class="sr">Language</span>
+      <select id="lang" aria-label="Language"></select>
+    </label>
+  </header>
+
+  <main class="prices">
+    <p><a id="back" class="backlink" href="./">All courses</a></p>
+    <h1 id="title">Course prices</h1>
+    <p id="lead" class="lead"></p>
+
+    <div class="pickers">
+      <label><span id="whereLabel">Where do you live?</span><select id="where"></select></label>
+      <label><span id="courseLabel">Language of your course</span><select id="course"></select></label>
+    </div>
+
+    <div id="plans" class="plans" aria-live="polite"></div>
+
+    <h2 id="includesTitle">Every course includes</h2>
+    <ul id="includes" class="includes"></ul>
+    <p id="fullNote" class="note"></p>
+
+    <section class="org">
+      <h2 id="orgTitle">For organizations</h2>
+      <p id="orgLead"></p>
+      <p id="special" class="special"></p>
+      <p id="example" class="note"></p>
+    </section>
+
+    <p id="pay" class="pay"></p>
+  </main>
+
+  <script src="i18n.js"></script>
+  <script src="prices-text.js"></script>
+  <script src="prices.js"></script>
+</body>
+</html>
