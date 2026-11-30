@@ -54,7 +54,7 @@
     $("lead").textContent = W.lead;
     $("back").textContent = W.back;
     $("back").href = `./#lang=${state.lang}`;
-    $("home").href = `./#lang=${state.lang}`;
+    $("home").href = location.pathname.startsWith("/courses") ? "/" : `./#lang=${state.lang}`; // (on koachlearn.com the logo goes to the home page)
     $("whereLabel").textContent = W.where;
     $("courseLabel").textContent = W.courseLang;
     $("where").innerHTML = REGIONS.map(r => `<option value="${r}">${esc(W.regions[r])}</option>`).join("");

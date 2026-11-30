@@ -163,7 +163,10 @@
   // events
   $("chooserGrid").addEventListener("click", e => { const b = e.target.closest("button[data-lang]"); if (b) choose(b.dataset.lang); });
   $("lang").addEventListener("change", e => choose(e.target.value));
-  $("home").addEventListener("click", e => { e.preventDefault(); showChooser(); });
+  // On koachlearn.com the course list sits at /courses, and its logo goes back to the Koach Learn home page; on its own it opens the language chooser.
+  const ON_SITE = location.pathname.startsWith("/courses");
+  if (ON_SITE) $("home").href = "/";
+  $("home").addEventListener("click", e => { if (ON_SITE) return; e.preventDefault(); showChooser(); });
   let timer;
   $("q").addEventListener("input", e => { clearTimeout(timer); timer = setTimeout(() => { state.q = e.target.value; state.shown = PAGE; state.focus = null; render(); }, 150); });
   $("clear").addEventListener("click", () => { state.q = ""; $("q").value = ""; state.focus = null; render(); $("q").focus(); });
