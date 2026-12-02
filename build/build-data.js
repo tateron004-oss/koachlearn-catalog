@@ -48,7 +48,8 @@ const guess = name => (/[؀-ۿ]/.test(name) ? "ar" : /[ሀ-፿]/.test(name) ? "a
   for (const l of LANGS) {
     byLang[l].sort((a, b) => a.n.localeCompare(b.n, l));
     fs.writeFileSync(path.join(OUT, `${l}.json`), JSON.stringify(byLang[l]));
-    counts[l] = byLang[l].length;
+    // how many courses: a course filed under two topics is listed twice in a language, but it is one course
+    counts[l] = new Set(byLang[l].map(r => r.g || r.n)).size;
   }
   const meta = { updated: new Date().toISOString(), counts, categories: cats.map(c => ({ id: c.id, name: c.name })) };
   fs.writeFileSync(path.join(OUT, "meta.json"), JSON.stringify(meta));
