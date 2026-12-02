@@ -86,11 +86,11 @@
 
   function start() {
     $("lang").innerHTML = LANGS.map(l => `<option value="${l.code}" lang="${l.code}">${esc(l.name)}</option>`).join("");
-    const saved = store.get("kl-cat-lang");
+    const saved = (store.get("lang") || store.get("kl-cat-lang"));
     if (saved && byCode[saved]) state.lang = saved;
     readHash();
     if (!new URLSearchParams(location.hash.slice(1)).get("where")) state.region = state.lang === "sw" ? "ke" : ["ha", "yo", "ig"].includes(state.lang) ? "ng" : state.region;
-    $("lang").addEventListener("change", e => { const was = state.lang; state.lang = e.target.value; if (state.courseLang === was) state.courseLang = state.lang; store.set("kl-cat-lang", state.lang); render(); });
+    $("lang").addEventListener("change", e => { const was = state.lang; state.lang = e.target.value; if (state.courseLang === was) state.courseLang = state.lang; store.set("kl-cat-lang", state.lang); store.set("lang", state.lang); render(); });
     $("where").addEventListener("change", e => { state.region = e.target.value; render(); });
     $("course").addEventListener("change", e => { state.courseLang = e.target.value; render(); });
     render();

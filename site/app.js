@@ -91,7 +91,7 @@
 
   async function choose(lang, keepFocus) {
     state.lang = lang;
-    store.set("kl-cat-lang", lang);
+    store.set("kl-cat-lang", lang); store.set("lang", lang); // "lang": the same choice as the koachlearn.com website (2 Dec 2026: one language for the whole site)
     if (!keepFocus) { state.focus = null; state.cat = 0; state.q = ""; }
     state.shown = PAGE;
     $("chooser").hidden = true;
@@ -193,7 +193,7 @@
     try { meta = await (await fetch("data/meta.json", { cache: "no-cache" })).json(); } catch (_) { meta = null; }
     fillLangSelect();
     readHash();
-    if (!state.lang) { const saved = store.get("kl-cat-lang"); if (saved && byCode[saved]) state.lang = saved; }
+    if (!state.lang) { const saved = (store.get("lang") || store.get("kl-cat-lang")); if (saved && byCode[saved]) state.lang = saved; }
     if (state.lang) choose(state.lang, true); else showChooser();
   })();
 })();
