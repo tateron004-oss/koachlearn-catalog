@@ -15,12 +15,15 @@
   const state = { lang: "en", region: "l1", courseLang: "en" };
   const w = () => WORDS[state.lang] || WORDS.en;
 
+  // Naira and shillings come back when a provider can take them. Until then Nigeria and Kenya pay by card through Stripe, in dollars, the same as Kyro asks
+  // (owner, 3 Dec 2026: "Yes, use Stripe"; Paystack takes only African-registered businesses).
+  const LOCAL_CURRENCY = false;
   function listKey(region, courseLang) {
     const cls = FULL_VOICE.has(courseLang) ? "full" : "mini";
     if (region === "l1") return "1|any|USD";
     if (region === "l2") return `2|${cls}|USD`;
-    if (region === "ng") return `3|${cls}|NGN`;
-    if (region === "ke") return `3|${cls}|KES`;
+    if (LOCAL_CURRENCY && region === "ng") return `3|${cls}|NGN`;
+    if (LOCAL_CURRENCY && region === "ke") return `3|${cls}|KES`;
     return `3|${cls}|USD`;
   }
   function money(minor, currency) {
