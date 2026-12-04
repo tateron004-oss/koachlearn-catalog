@@ -1,10 +1,14 @@
 // Study packs for Kyro's course tutor: one small text file per course per language, read by Kyro so it can teach a learner from the course itself.
 // Each pack has the course's chapters, every lesson's goal and text, and the lesson's quick-check questions with the right answer and why. It never has the videos, the
 // pretest or the FINAL quiz (that quiz leads to the certificate, and these files are public).
-//   node build/make-study-packs.js D:/KoachLearn-archive/output-koachlearn
+//   node build/make-study-packs.js D:/KoachLearn-archive/output-koachlearn [slide-times.json]
+// slide-times.json (optional; 3 Dec 2026, Kyro's classroom): for each lesson video, the second each of its slides starts ({ "<course folder>/<chapter>/<nn>.mp4": { t: [0, 19, ...] } },
+// measured once from the videos). Each lesson then carries "slides": those seconds, so Kyro can show the lesson's slides one at a time as small pictures of the course's own video.
 // Writes site/packs/<lang>/<slug>.json, where <slug> is the course's "g" in site/data/<lang>.json (the same course across languages), and site/packs/index.json.
 const fs = require("fs"), path = require("path");
 const ROOT = process.argv[2];
+const TIMES = process.argv[3] && fs.existsSync(process.argv[3]) ? JSON.parse(fs.readFileSync(process.argv[3], "utf8")) : {};
+const slidesOf = (folder, lesson) => { const hit = lesson && typeof lesson.video === "string" ? TIMES[`${folder}/${lesson.video}`] : null; return hit && Array.isArray(hit.t) && hit.t.length ? hit.t.slice(0, 40) : undefined; };
 if (!ROOT || !fs.existsSync(ROOT)) { console.error("usage: node build/make-study-packs.js <output-koachlearn folder>"); process.exit(1); }
 const LANGS = ["en", "es", "fr", "ar", "sw", "ha", "am", "yo", "ig", "pt"];
 const OUT = path.join(__dirname, "..", "site", "packs");
@@ -42,7 +46,7 @@ for (const category of fs.readdirSync(ROOT, { withFileTypes: true })) {
       objectives: Array.isArray(course.objectives) ? course.objectives.map(o => norm(typeof o === "string" ? o : o ? [o.condition, o.action, o.standard].filter(Boolean).join(", ") : "")).filter(Boolean) : [],
       chapters: course.chapters.map(chapter => ({
         name: norm(chapter.name),
-        lessons: (chapter.lessons || []).map(lesson => ({ title: norm(lesson.title), text: plain(lesson.descriptionHtml), check: checkOf(dir, lesson) }))
+        lessons: (chapter.lessons || []).map(lesson => ({ title: norm(lesson.title), text: plain(lesson.descriptionHtml), check: checkOf(dir, lesson), slides: slidesOf(entry.name, lesson) }))
       }))
     };
     const text = JSON.stringify(pack);

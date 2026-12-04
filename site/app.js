@@ -63,6 +63,9 @@
     $("clear").setAttribute("aria-label", t("clear"));
     $("more").textContent = t("more");
     $("signin").textContent = t("signin");
+    // the way through a course, for someone who has never taken one online (owner, 3 Dec 2026)
+    const how = (TEXT[state.lang] || TEXT.en).how || TEXT.en.how;
+    if (Array.isArray(how)) { $("howtoTitle").textContent = how[0]; $("howtoSteps").innerHTML = how.slice(1).map(step => `<li>${esc(step)}</li>`).join(""); }
     // the prices page, in the same language
     const prices = $("pricesLink");
     if (prices && window.KL_PRICE_TEXT) { prices.textContent = (window.KL_PRICE_TEXT[state.lang] || window.KL_PRICE_TEXT.en).nav; prices.href = `prices.html#lang=${state.lang}`; }
@@ -156,7 +159,7 @@
       ${c.s ? `<p class="learn"><b>${esc(t("learn"))}:</b> ${esc(c.s)}</p>` : ""}
       ${c.d ? `<p class="desc">${esc(c.d)}</p>` : ""}
       ${also ? `<div class="also"><span>${esc(t("alsoIn"))}:</span>${also}</div>` : ""}
-      <div class="actions"><a class="go" href="${SIGNIN}" target="_blank" rel="noopener">${esc(t("start"))}</a>${c.g ? `<a class="kyro" href="${KYRO}?study=${state.lang}:${encodeURIComponent(c.g)}" target="_blank" rel="noopener">${esc(t("study"))}</a>` : ""}</div>
+      <div class="actions">${c.g ? `<a class="go" href="${KYRO}?study=${state.lang}:${encodeURIComponent(c.g)}" target="_blank" rel="noopener">${esc(t("study"))}</a><a class="kyro" href="${SIGNIN}" target="_blank" rel="noopener">${esc(t("onSite"))}</a>` : `<a class="go" href="${SIGNIN}" target="_blank" rel="noopener">${esc(t("start"))}</a>`}</div>
     </article>`;
   }
 
