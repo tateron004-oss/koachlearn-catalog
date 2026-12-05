@@ -79,6 +79,7 @@ html[dir="rtl"] #q { padding: 12px 14px 12px 44px; }
 .org h2 { margin-top: 0; }
 .special { font-size: 18px; font-weight: 700; }
 .pay { margin-top: 24px; font-weight: 600; }
+.buy { display: inline-block; padding: 12px 20px; border-radius: 10px; background: var(--brand); color: var(--brand-ink); font-weight: 600; text-decoration: none; min-height: 44px; }
 
 @media (max-width: 520px) {
   .prices h1 { font-size: 24px; }
