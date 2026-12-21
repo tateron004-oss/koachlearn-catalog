@@ -57,6 +57,9 @@
     document.documentElement.dir = L.rtl ? "rtl" : "ltr";
     document.title = t("title");
     $("title").textContent = t("title");
+    // (a visitor who does not know which course to take: Kyro opens as a guest, in this language, and asks a few short questions)
+    $("pick").textContent = t("pick");
+    $("pick").href = `${KYRO}?choose=${state.lang}`;
     $("langLabel").textContent = t("change");
     $("q").placeholder = t("search");
     $("q").setAttribute("aria-label", t("search"));
