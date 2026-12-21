@@ -60,6 +60,9 @@
     // (a visitor who does not know which course to take: Kyro opens as a guest, in this language, and asks a few short questions)
     $("pick").textContent = t("pick");
     $("pick").href = `${KYRO}?choose=${state.lang}`;
+    // (someone who lost work or is changing careers: the same, with Kyro's skills-for-work path; skills only, never a job promise)
+    $("career").textContent = t("career");
+    $("career").href = `${KYRO}?career=${state.lang}`;
     $("langLabel").textContent = t("change");
     $("q").placeholder = t("search");
     $("q").setAttribute("aria-label", t("search"));
