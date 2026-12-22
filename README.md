@@ -22,3 +22,8 @@ Arabic pages read right to left. Languages not uploaded yet show "Coming soon" a
 ## Still to review
 
 The page words and the 13 topic names were translated without a native speaker; review them along with the course translations.
+
+## Lessons, the Kyro panel and the helper (December 2026)
+
+- `site/learn.html` + `site/learn.js`: the classroom. It reads `packs/<lang>/<course>.json`, so lessons and practice questions open without Kyro. Kyro opens beside the lesson from `learn.koachlearn.com` (DNS record and custom domain on the Kyro server needed before publishing).
+- `site/chat.js` + `site/chat-text.js`: the helper for someone browsing. Prepared answers and this site's own course list; nothing typed leaves the browser. Words: edit `build/chat-words.json`, then `node build/make-chat-text.js <agrinexus checkout>`.
