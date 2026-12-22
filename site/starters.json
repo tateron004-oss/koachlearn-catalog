@@ -1,0 +1,11 @@
+{
+  "about": "The courses a new learner starts with, by kind of work. This ONE list is read by Kyro's \"help me choose\" quiz (AgriNexus), by this course list, and by the category pages on koachlearn.com: the first three of each kind get a \"Start here\" mark and are the quiz's first answers. Each name is a course's shared name (the \"g\" in data/<lang>.json, the same in every language). Change a course here and all three follow within the hour.",
+  "start": {
+    "farm": ["agri-soil-health", "agri-staple-crop-husbandry", "agri-livestock-health"],
+    "biz": ["customer-service-excellence", "bookkeeping-basics", "time-management-goals"],
+    "job": ["resume-linkedin-interviews", "workplace-rights-professionalism", "everyday-math"],
+    "lead": ["lead-managing-teams", "lead-coaching-mentoring", "nonprofit-volunteer-management"],
+    "tech": ["basic-computer-skills", "smartphone-tablet", "internet-basics"],
+    "youth": ["youth-what-is-ai", "youth-first-job", "youth-college-or-trade"]
+  }
+}
