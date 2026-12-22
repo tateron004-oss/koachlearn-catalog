@@ -1,0 +1,162 @@
+// The Koach Learn classroom page (owner, 22 December 2026: "kyro needs to run with koachlearn and not rout the user to kyro, even while teaching and tutoring", and learning must not stop when Kyro's side is down).
+// The lessons and practice questions are this site's own files (packs/<lang>/<course>.json), so they open with or without Kyro. Kyro, the voice tutor, opens inside this page from
+// learn.koachlearn.com (the same site as koachlearn.com, so signing in works inside the page). If Kyro does not answer, the page says so and the lessons carry on.
+(() => {
+  const KYRO = "https://learn.koachlearn.com/";
+  const WAIT = 25000; // (a sleeping server takes a while to wake)
+  const RTL = ["ar"];
+  const SPEECH = { en: "en", es: "es", fr: "fr", ar: "ar", sw: "sw", ha: "ha", am: "am", yo: "yo", ig: "ig", pt: "pt" };
+  const TEXT = {
+    en: { all: "All courses", of: "Lesson {n} of {m}", listen: "Read it to me", stop: "Stop reading", check: "Quick check", right: "Correct.", wrong: "Not quite. Try again.", next: "Next lesson", prev: "Lesson before", done: "You have read all the lessons.", tutor: "Learn with Kyro, your voice tutor", opening: "Opening Kyro…", down: "Kyro is not available right now. You can keep reading your lessons here.", retry: "Try Kyro again", test: "For the final test and certificate, open Kyro and say \"start the final test\".", close: "Close Kyro", bigger: "Make Kyro bigger or smaller", missing: "These lessons could not be opened. Please try again." },
+    es: { all: "Todos los cursos", of: "Lección {n} de {m}", listen: "Léemelo", stop: "Dejar de leer", check: "Repaso rápido", right: "Correcto.", wrong: "No del todo. Inténtalo otra vez.", next: "Lección siguiente", prev: "Lección anterior", done: "Has leído todas las lecciones.", tutor: "Aprende con Kyro, tu tutor de voz", opening: "Abriendo Kyro…", down: "Kyro no está disponible ahora. Puedes seguir leyendo tus lecciones aquí.", retry: "Probar Kyro otra vez", test: "Para el examen final y el certificado, abre Kyro y di \"empieza el examen final\".", close: "Cerrar Kyro", bigger: "Agrandar o reducir Kyro", missing: "No se pudieron abrir estas lecciones. Inténtalo de nuevo." },
+    fr: { all: "Tous les cours", of: "Leçon {n} sur {m}", listen: "Lisez-le-moi", stop: "Arrêter la lecture", check: "Petit contrôle", right: "Correct.", wrong: "Pas tout à fait. Réessayez.", next: "Leçon suivante", prev: "Leçon précédente", done: "Vous avez lu toutes les leçons.", tutor: "Apprenez avec Kyro, votre tuteur vocal", opening: "Ouverture de Kyro…", down: "Kyro n’est pas disponible pour le moment. Vous pouvez continuer à lire vos leçons ici.", retry: "Réessayer Kyro", test: "Pour le test final et le certificat, ouvrez Kyro et dites « commence le test final ».", close: "Fermer Kyro", bigger: "Agrandir ou réduire Kyro", missing: "Impossible d’ouvrir ces leçons. Veuillez réessayer." },
+    pt: { all: "Todos os cursos", of: "Aula {n} de {m}", listen: "Leia para mim", stop: "Parar a leitura", check: "Revisão rápida", right: "Correto.", wrong: "Ainda não. Tente de novo.", next: "Próxima aula", prev: "Aula anterior", done: "Você leu todas as aulas.", tutor: "Aprenda com o Kyro, seu tutor de voz", opening: "Abrindo o Kyro…", down: "O Kyro não está disponível agora. Você pode continuar lendo suas aulas aqui.", retry: "Tentar o Kyro de novo", test: "Para a prova final e o certificado, abra o Kyro e diga \"começar a prova final\".", close: "Fechar o Kyro", bigger: "Aumentar ou diminuir o Kyro", missing: "Não foi possível abrir estas aulas. Tente de novo." },
+    sw: { all: "Kozi zote", of: "Somo {n} kati ya {m}", listen: "Nisomee", stop: "Acha kusoma", check: "Jaribio dogo", right: "Sahihi.", wrong: "Bado. Jaribu tena.", next: "Somo linalofuata", prev: "Somo lililopita", done: "Umesoma masomo yote.", tutor: "Jifunze na Kyro, mwalimu wako wa sauti", opening: "Inafungua Kyro…", down: "Kyro hapatikani kwa sasa. Unaweza kuendelea kusoma masomo yako hapa.", retry: "Jaribu Kyro tena", test: "Kwa mtihani wa mwisho na cheti, fungua Kyro useme \"anza mtihani wa mwisho\".", close: "Funga Kyro", bigger: "Panua au punguza Kyro", missing: "Masomo haya hayakufunguka. Tafadhali jaribu tena." },
+    ha: { all: "Duk kwasa-kwasai", of: "Darasi {n} cikin {m}", listen: "Karanta min", stop: "Daina karantawa", check: "Gajeren gwaji", right: "Daidai.", wrong: "Ba haka ba. Sake gwadawa.", next: "Darasi na gaba", prev: "Darasin baya", done: "Ka karanta dukkan darussan.", tutor: "Koyi tare da Kyro, malaminka na murya", opening: "Ana buɗe Kyro…", down: "Kyro ba ya samuwa yanzu. Za ka iya ci gaba da karanta darussanka a nan.", retry: "Sake gwada Kyro", test: "Don jarrabawar ƙarshe da takardar shaida, buɗe Kyro ka ce \"fara jarrabawar ƙarshe\".", close: "Rufe Kyro", bigger: "Girmama ko rage Kyro", missing: "Ba a iya buɗe waɗannan darussan ba. Don Allah a sake gwadawa." },
+    yo: { all: "Gbogbo ẹ̀kọ́", of: "Ẹ̀kọ́ {n} nínú {m}", listen: "Kà á fún mi", stop: "Dá kíkà dúró", check: "Ìdánwò kékeré", right: "Ó tọ́.", wrong: "Kò tíì tọ́. Gbìyànjú lẹ́ẹ̀kansi.", next: "Ẹ̀kọ́ tó kàn", prev: "Ẹ̀kọ́ tó ṣáájú", done: "O ti ka gbogbo àwọn ẹ̀kọ́.", tutor: "Kọ́ pẹ̀lú Kyro, olùkọ́ ohùn rẹ", opening: "Ń ṣí Kyro…", down: "Kyro kò sí ní báyìí. O lè máa ka àwọn ẹ̀kọ́ rẹ níbí.", retry: "Gbìyànjú Kyro lẹ́ẹ̀kansi", test: "Fún ìdánwò ìkẹyìn àti ìwé ẹ̀rí, ṣí Kyro kí o sì sọ pé \"bẹ̀rẹ̀ ìdánwò ìkẹyìn\".", close: "Ti Kyro", bigger: "Sọ Kyro di ńlá tàbí kékeré", missing: "A kò lè ṣí àwọn ẹ̀kọ́ wọ̀nyí. Jọ̀wọ́ gbìyànjú lẹ́ẹ̀kansi." },
+    ig: { all: "Ọmụmụ ihe niile", of: "Ihe ọmụmụ {n} n'ime {m}", listen: "Gụọrọ m ya", stop: "Kwụsị ịgụ", check: "Nnwale nta", right: "Ọ dị mma.", wrong: "Ọ bụchaghị ya. Nwaa ọzọ.", next: "Ihe ọmụmụ na-esote", prev: "Ihe ọmụmụ gara aga", done: "Ị gụchaala ihe ọmụmụ niile.", tutor: "Jiri Kyro mụọ, onye nkuzi olu gị", opening: "Na-emepe Kyro…", down: "Kyro anaghị adị ugbu a. Ị nwere ike ịga n'ihu na-agụ ihe ọmụmụ gị ebe a.", retry: "Nwaa Kyro ọzọ", test: "Maka ule ikpeazụ na asambodo, mepee Kyro wee kwuo \"bido ule ikpeazụ\".", close: "Mechie Kyro", bigger: "Mee ka Kyro buo ibu ma ọ bụ pee mpe", missing: "Enweghị ike imepe ihe ọmụmụ ndị a. Biko nwaa ọzọ." },
+    ar: { all: "كل الدورات", of: "الدرس {n} من {m}", listen: "اقرأه لي", stop: "أوقف القراءة", check: "مراجعة سريعة", right: "صحيح.", wrong: "ليس تمامًا. حاول مرة أخرى.", next: "الدرس التالي", prev: "الدرس السابق", done: "لقد قرأت كل الدروس.", tutor: "تعلّم مع Kyro، معلّمك الصوتي", opening: "جارٍ فتح Kyro…", down: "Kyro غير متاح الآن. يمكنك متابعة قراءة دروسك هنا.", retry: "جرّب Kyro مرة أخرى", test: "للاختبار النهائي والشهادة، افتح Kyro وقل \"ابدأ الاختبار النهائي\".", close: "أغلق Kyro", bigger: "تكبير Kyro أو تصغيره", missing: "تعذّر فتح هذه الدروس. حاول مرة أخرى." },
+    am: { all: "ሁሉም ኮርሶች", of: "ትምህርት {n} ከ{m}", listen: "አንብብልኝ", stop: "ማንበብ አቁም", check: "አጭር ፈተና", right: "ትክክል።", wrong: "አይደለም። እንደገና ይሞክሩ።", next: "ቀጣይ ትምህርት", prev: "ቀዳሚ ትምህርት", done: "ሁሉንም ትምህርቶች አንብበዋል።", tutor: "ከድምፅ አስተማሪዎ Kyro ጋር ይማሩ", opening: "Kyro እየተከፈተ ነው…", down: "Kyro አሁን አይገኝም። ትምህርቶችዎን እዚህ ማንበብ መቀጠል ይችላሉ።", retry: "Kyroን እንደገና ይሞክሩ", test: "ለመጨረሻው ፈተናና የምስክር ወረቀት Kyroን ከፍተው \"የመጨረሻውን ፈተና ጀምር\" ይበሉ።", close: "Kyroን ዝጋ", bigger: "Kyroን አሳድግ ወይም አሳንስ", missing: "እነዚህ ትምህርቶች ሊከፈቱ አልቻሉም። እባክዎ እንደገና ይሞክሩ።" }
+  };
+
+  const $ = id => document.getElementById(id);
+  const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+  const store = { get: k => { try { return localStorage.getItem(k); } catch (_) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (_) { /* this browser keeps nothing */ } } };
+
+  // Back from paying (Stripe or Paystack sends the learner here): keep the reference for Kyro, take it off the address, and open the lesson they were on.
+  const back = new URLSearchParams(location.search);
+  const PAID = back.get("koachlearn_paid") || "";
+  const REF = back.get("ref") || back.get("reference") || back.get("trxref") || "";
+  const CONFIRM = (PAID === "stripe" || PAID === "paystack") && /^[A-Za-z0-9_]{6,120}$/.test(REF) ? `koachlearn_paid=${PAID}&ref=${REF}` : "";
+  if (PAID) history.replaceState(null, "", location.pathname + (location.hash || `#${store.get("kl-last") || ""}`));
+
+  const asked = new URLSearchParams(location.hash.slice(1));
+  const lang = TEXT[asked.get("lang")] ? asked.get("lang") : TEXT[store.get("lang")] ? store.get("lang") : "en";
+  const slug = /^[a-z0-9]+(-[a-z0-9]+)+$/.test(asked.get("course") || "") ? asked.get("course") : "";
+  const T = TEXT[lang];
+  const BUY = asked.get("buy") === "1" || Boolean(CONFIRM && !slug); // (from the prices page: Kyro takes the payment, here on Koach Learn)
+  const PLACE = `kl-lesson:${lang}:${slug}`;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = RTL.includes(lang) ? "rtl" : "ltr";
+
+  let lessons = [], at = 0;
+
+  // ---- read aloud with the device's own voice, where it has one for this language (no Kyro needed) ----
+  const speech = window.speechSynthesis;
+  const voice = () => speech && speech.getVoices().find(v => v.lang.toLowerCase().startsWith(SPEECH[lang]));
+  const quiet = () => { if (speech) speech.cancel(); const b = $("listen"); if (b) b.textContent = T.listen; };
+  function listen() {
+    if (speech.speaking) return quiet();
+    const chosen = voice();
+    $("listen").textContent = T.stop;
+    const parts = lessons[at].text.split("\n").filter(Boolean);
+    parts.forEach((part, i) => {
+      const u = new SpeechSynthesisUtterance(part);
+      u.voice = chosen; u.lang = chosen.lang; u.rate = 0.9;
+      if (i === parts.length - 1) u.onend = quiet;
+      speech.speak(u);
+    });
+  }
+  const offerListening = () => { const b = $("listen"); if (b) b.hidden = !voice(); };
+  if (speech) speech.addEventListener && speech.addEventListener("voiceschanged", offerListening);
+
+  // ---- one lesson ----
+  function question(q, n) {
+    const box = el("fieldset", null, "q");
+    box.append(el("legend", `${n}. ${q.q}`));
+    const said = el("p", "", "said"); said.setAttribute("aria-live", "polite");
+    q.options.forEach((option, i) => {
+      const b = el("button", option, "opt"); b.type = "button";
+      b.addEventListener("click", () => {
+        box.querySelectorAll(".opt").forEach(o => o.classList.remove("yes", "no"));
+        const right = i === q.answer;
+        b.classList.add(right ? "yes" : "no");
+        said.textContent = right ? `${T.right} ${q.why || ""}` : T.wrong;
+      });
+      box.append(b);
+    });
+    box.append(said);
+    return box;
+  }
+
+  function lessonText(text) {
+    const out = el("div", null, "text");
+    let list = null;
+    for (const line of text.split("\n")) {
+      if (!line.trim()) { list = null; continue; }
+      if (/^[-•]\s*/.test(line)) { if (!list) { list = el("ul"); out.append(list); } list.append(el("li", line.replace(/^[-•]\s*/, ""))); continue; }
+      list = null;
+      out.append(el("p", line, /[:：፡]\s*$/.test(line) ? "sub" : ""));
+    }
+    return out;
+  }
+
+  function show(n, move) {
+    quiet();
+    at = Math.min(Math.max(n, 0), lessons.length - 1);
+    store.set(PLACE, String(at));
+    const lesson = lessons[at];
+    const body = $("lesson");
+    body.textContent = "";
+    body.append(el("p", `${lesson.chapter} · ${T.of.replace("{n}", at + 1).replace("{m}", lessons.length)}`, "where"));
+    body.append(el("h2", lesson.title));
+    const hear = el("button", T.listen, "listen"); hear.type = "button"; hear.id = "listen"; hear.addEventListener("click", listen);
+    body.append(hear);
+    body.append(lessonText(lesson.text));
+    if (lesson.check && lesson.check.length) { body.append(el("h3", T.check)); lesson.check.forEach((q, i) => body.append(question(q, i + 1))); }
+    const nav = el("div", null, "nav");
+    if (at > 0) { const b = el("button", T.prev, "plain"); b.type = "button"; b.addEventListener("click", () => show(at - 1, true)); nav.append(b); }
+    if (at < lessons.length - 1) { const b = el("button", T.next, "go"); b.type = "button"; b.addEventListener("click", () => show(at + 1, true)); nav.append(b); }
+    body.append(nav);
+    if (at === lessons.length - 1) body.append(el("p", `${T.done} ${T.test}`, "done"));
+    offerListening();
+    if (move) { $("top").scrollIntoView(); body.querySelector("h2").setAttribute("tabindex", "-1"); body.querySelector("h2").focus({ preventScroll: true }); }
+  }
+
+  // ---- Kyro, inside this page ----
+  let timer = null, paidSent = false; // (the payment is handed over until Kyro answers once)
+  const tutorBox = () => $("tutor");
+  function closeKyro() {
+    clearTimeout(timer);
+    const box = tutorBox();
+    box.hidden = true; box.classList.remove("big"); $("bigger").setAttribute("aria-pressed", "false"); $("frame").textContent = "";
+    document.body.classList.remove("with-kyro");
+    if (BUY) location.href = `prices.html#lang=${lang}`; else $("openKyro").focus();
+  }
+  function openKyro() {
+    quiet();
+    const box = tutorBox();
+    box.hidden = false; box.classList.remove("down"); document.body.classList.add("with-kyro");
+    $("kyroState").hidden = false; $("kyroState").textContent = T.opening; $("kyroRetry").hidden = true;
+    const frame = document.createElement("iframe");
+    frame.title = T.tutor; frame.allow = "microphone; autoplay; clipboard-write";
+    frame.src = CONFIRM && !paidSent ? `${KYRO}?${CONFIRM}` : BUY ? KYRO : `${KYRO}?study=${lang}:${encodeURIComponent(slug)}`;
+    $("frame").textContent = ""; $("frame").append(frame);
+    clearTimeout(timer);
+    timer = setTimeout(() => { $("frame").textContent = ""; $("kyroState").textContent = T.down; $("kyroRetry").hidden = false; box.classList.add("down"); }, WAIT);
+  }
+  window.addEventListener("message", e => { // Kyro says whether its server is answering
+    if (e.origin !== new URL(KYRO).origin || !e.data || tutorBox().hidden) return;
+    if (e.data.type === "kyro-ready") { paidSent = true; clearTimeout(timer); $("kyroState").hidden = true; $("kyroRetry").hidden = true; tutorBox().classList.remove("down"); }
+    if (e.data.type === "kyro-down") { clearTimeout(timer); $("kyroState").hidden = false; $("kyroState").textContent = T.down; $("kyroRetry").hidden = false; tutorBox().classList.add("down"); }
+  });
+
+  (async () => {
+    $("back").textContent = T.all; $("back").href = `./#lang=${lang}`;
+    $("openKyro").textContent = T.tutor; $("openKyro").addEventListener("click", openKyro);
+    $("closeKyro").textContent = T.close; $("closeKyro").addEventListener("click", closeKyro);
+    $("bigger").setAttribute("aria-label", T.bigger); $("bigger").addEventListener("click", () => $("bigger").setAttribute("aria-pressed", String(tutorBox().classList.toggle("big"))));
+    $("kyroRetry").textContent = T.retry; $("kyroRetry").addEventListener("click", openKyro);
+    if (BUY) { document.body.classList.add("buying"); $("openKyro").hidden = true; return openKyro(); }
+    let pack = null;
+    try { if (slug) { const r = await fetch(`packs/${lang}/${slug}.json`, { cache: "no-cache" }); pack = r.ok ? await r.json() : null; } } catch (_) { pack = null; }
+    if (pack) lessons = (pack.chapters || []).flatMap(c => (c.lessons || []).map(l => ({ chapter: c.name, ...l })));
+    if (!lessons.length) { $("lesson").textContent = T.missing; $("openKyro").hidden = !slug; return; }
+    document.title = `${pack.name} · Koach Learn`;
+    $("name").textContent = pack.name;
+    store.set("kl-last", `lang=${lang}&course=${slug}`);
+    show(Number(store.get(PLACE)) || 0);
+    if (CONFIRM || location.hash.includes("kyro=1")) openKyro();
+  })();
+  window.addEventListener("hashchange", () => location.reload());
+})();

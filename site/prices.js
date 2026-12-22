@@ -85,6 +85,7 @@
     $("example").textContent = W.example.replace("{total}", money(total, currency));
     $("pay").textContent = W.pay;
     $("buy").textContent = W.buy || "Buy with Kyro";
+    $("buy").href = `learn.html#lang=${state.lang}&buy=1`;
     writeHash();
   }
 

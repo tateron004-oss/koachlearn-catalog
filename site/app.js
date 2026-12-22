@@ -2,7 +2,6 @@
 (() => {
   const SIGNIN = "https://www.dashboard.koachlearn.com";
   // Kyro, the voice assistant, can teach a course alongside it, lesson by lesson, from the course itself (its study pack: packs/<lang>/<course>.json)
-  const KYRO = "https://nexus-genesis-certified.onrender.com/";
   const PAGE = 24;
   // The courses a new learner starts with get a "Start here" mark. The ONE list lives in starters.json (also read by Kyro's "help me choose" quiz and the koachlearn.com category pages); if it cannot be read, no course is marked.
   let STARTERS = new Set();
@@ -59,12 +58,9 @@
     document.documentElement.dir = L.rtl ? "rtl" : "ltr";
     document.title = t("title");
     $("title").textContent = t("title");
-    // (a visitor who does not know which course to take: Kyro opens as a guest, in this language, and asks a few short questions)
+    // (someone who does not know which course to take, or who lost work or is changing careers, is asked a few questions on this page: chat.js. Browsing never goes to Kyro, which only teaches.)
     $("pick").textContent = t("pick");
-    $("pick").href = `${KYRO}?choose=${state.lang}`;
-    // (someone who lost work or is changing careers: the same, with Kyro's skills-for-work path; skills only, never a job promise)
     $("career").textContent = t("career");
-    $("career").href = `${KYRO}?career=${state.lang}`;
     // what a course costs and gives, said once for the whole list (the amounts are the prices page's: from $9 is its lowest course price; change both together)
     $("bandText").textContent = t("band");
     $("bandLink").textContent = t("bandLink");
@@ -172,7 +168,7 @@
       ${c.d ? `<p class="desc">${esc(c.d)}</p>` : ""}
       <p class="facts">${esc(t("facts"))}</p>
       ${also ? `<div class="also"><span>${esc(t("alsoIn"))}:</span>${also}</div>` : ""}
-      <div class="actions">${c.g ? `<a class="go" href="${KYRO}?study=${state.lang}:${encodeURIComponent(c.g)}" target="_blank" rel="noopener">${esc(t("study"))}</a><a class="kyro" href="${SIGNIN}" target="_blank" rel="noopener">${esc(t("onSite"))}</a>` : `<a class="go" href="${SIGNIN}" target="_blank" rel="noopener">${esc(t("start"))}</a>`}</div>
+      <div class="actions">${c.g ? `<a class="go" href="learn.html#lang=${state.lang}&course=${encodeURIComponent(c.g)}">${esc(t("study"))}</a><a class="kyro" href="${SIGNIN}" target="_blank" rel="noopener">${esc(t("onSite"))}</a>` : `<a class="go" href="${SIGNIN}" target="_blank" rel="noopener">${esc(t("start"))}</a>`}</div>
     </article>`;
   }
 
