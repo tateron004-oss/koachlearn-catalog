@@ -119,7 +119,8 @@
     if (id === "price") add(esc(site("band")) + link(`${BASE}prices.html#lang=${lang}`, site("bandLink")));
     else if (id === "how") add(`<ol>${(site("how") || []).slice(1).map(step => `<li>${esc(step)}</li>`).join("")}</ol>`);
     else if (id === "org" || id === "biz") add(esc(T(id)) + link(INFO[id], T(`${id}Link`)));
-    else add(esc(T({ cert: "cert", account: "account", lang: "langs", contact: "contact" }[id])));
+    else if (id === "account") add(esc(T("account")) + link(`${BASE}account.html#lang=${lang}`, T("accountLink")));
+    else add(esc(T({ cert: "cert", lang: "langs", contact: "contact" }[id])));
     menu();
   }
 

@@ -29,13 +29,15 @@
   const REF = back.get("ref") || back.get("reference") || back.get("trxref") || "";
   const CONFIRM = (PAID === "stripe" || PAID === "paystack") && /^[A-Za-z0-9_]{6,120}$/.test(REF) ? `koachlearn_paid=${PAID}&ref=${REF}` : "";
   if (PAID) history.replaceState(null, "", location.pathname + (location.hash || `#${store.get("kl-last") || ""}`));
+  // Signing in and buying are Koach Learn's own page (account.html), never the tutor's screen.
+  if (CONFIRM) { const last = location.hash.slice(1) || store.get("kl-last") || ""; location.replace(`account.html#${last ? `${last}&` : ""}paid=${PAID}&ref=${REF}`); return; }
 
   const asked = new URLSearchParams(location.hash.slice(1));
   const lang = TEXT[asked.get("lang")] ? asked.get("lang") : TEXT[store.get("lang")] ? store.get("lang") : "en";
   const slug = /^[a-z0-9]+(-[a-z0-9]+)+$/.test(asked.get("course") || "") ? asked.get("course") : "";
   const T = TEXT[lang];
-  const BUY = asked.get("buy") === "1" || Boolean(CONFIRM && !slug); // (from the prices page: Kyro takes the payment, here on Koach Learn)
   const PLACE = `kl-lesson:${lang}:${slug}`;
+  if (asked.get("buy") === "1" || (PAID && !slug)) { location.replace(`account.html#lang=${lang}&buy=1`); return; } // (a payment given up, with no lesson to go back to, returns to the prices)
   document.documentElement.lang = lang;
   document.documentElement.dir = RTL.includes(lang) ? "rtl" : "ltr";
 
@@ -114,14 +116,28 @@
   }
 
   // ---- Kyro, inside this page ----
-  let timer = null, paidSent = false; // (the payment is handed over until Kyro answers once)
+  let timer = null;
   const tutorBox = () => $("tutor");
   function closeKyro() {
     clearTimeout(timer);
     const box = tutorBox();
     box.hidden = true; box.classList.remove("big"); $("bigger").setAttribute("aria-pressed", "false"); $("frame").textContent = "";
     document.body.classList.remove("with-kyro");
-    if (BUY) location.href = `prices.html#lang=${lang}`; else $("openKyro").focus();
+    $("openKyro").focus();
+  }
+  // The tutor opens only for someone signed in who may study this course; anyone else goes to Koach Learn's own sign-in and buy page first.
+  async function learnWithTutor() {
+    const b = $("openKyro");
+    if (b.disabled) return;
+    b.disabled = true; b.textContent = T.opening; $("tutorNote").textContent = "";
+    let me = null;
+    try {
+      const r = await fetch(`${KYRO}api/nexus/runtime/koachlearn/site/me?lang=${lang}&course=${slug}`, { credentials: "include", signal: AbortSignal.timeout(WAIT) });
+      me = r.ok ? await r.json() : null;
+    } catch (_) { me = null; }
+    b.disabled = false; b.textContent = T.tutor;
+    if (!me) { $("tutorNote").textContent = T.down; return; }
+    if (me.signedIn && me.canStudy) openKyro(); else location.href = `account.html#lang=${lang}&course=${slug}`;
   }
   function openKyro() {
     quiet();
@@ -130,24 +146,23 @@
     $("kyroState").hidden = false; $("kyroState").textContent = T.opening; $("kyroRetry").hidden = true;
     const frame = document.createElement("iframe");
     frame.title = T.tutor; frame.allow = "microphone; autoplay; clipboard-write";
-    frame.src = CONFIRM && !paidSent ? `${KYRO}?${CONFIRM}` : BUY ? KYRO : `${KYRO}?study=${lang}:${encodeURIComponent(slug)}`;
+    frame.src = `${KYRO}?study=${lang}:${encodeURIComponent(slug)}`;
     $("frame").textContent = ""; $("frame").append(frame);
     clearTimeout(timer);
     timer = setTimeout(() => { $("frame").textContent = ""; $("kyroState").textContent = T.down; $("kyroRetry").hidden = false; box.classList.add("down"); }, WAIT);
   }
   window.addEventListener("message", e => { // Kyro says whether its server is answering
     if (e.origin !== new URL(KYRO).origin || !e.data || tutorBox().hidden) return;
-    if (e.data.type === "kyro-ready") { paidSent = true; clearTimeout(timer); $("kyroState").hidden = true; $("kyroRetry").hidden = true; tutorBox().classList.remove("down"); }
+    if (e.data.type === "kyro-ready") { clearTimeout(timer); $("kyroState").hidden = true; $("kyroRetry").hidden = true; tutorBox().classList.remove("down"); }
     if (e.data.type === "kyro-down") { clearTimeout(timer); $("kyroState").hidden = false; $("kyroState").textContent = T.down; $("kyroRetry").hidden = false; tutorBox().classList.add("down"); }
   });
 
   (async () => {
     $("back").textContent = T.all; $("back").href = `./#lang=${lang}`;
-    $("openKyro").textContent = T.tutor; $("openKyro").addEventListener("click", openKyro);
+    $("openKyro").textContent = T.tutor; $("openKyro").addEventListener("click", learnWithTutor);
     $("closeKyro").textContent = T.close; $("closeKyro").addEventListener("click", closeKyro);
     $("bigger").setAttribute("aria-label", T.bigger); $("bigger").addEventListener("click", () => $("bigger").setAttribute("aria-pressed", String(tutorBox().classList.toggle("big"))));
     $("kyroRetry").textContent = T.retry; $("kyroRetry").addEventListener("click", openKyro);
-    if (BUY) { document.body.classList.add("buying"); $("openKyro").hidden = true; return openKyro(); }
     let pack = null;
     try { if (slug) { const r = await fetch(`packs/${lang}/${slug}.json`, { cache: "no-cache" }); pack = r.ok ? await r.json() : null; } } catch (_) { pack = null; }
     if (pack) lessons = (pack.chapters || []).flatMap(c => (c.lessons || []).map(l => ({ chapter: c.name, ...l })));
@@ -156,7 +171,8 @@
     $("name").textContent = pack.name;
     store.set("kl-last", `lang=${lang}&course=${slug}`);
     show(Number(store.get(PLACE)) || 0);
-    if (CONFIRM || location.hash.includes("kyro=1")) openKyro();
+    // (back from Koach Learn's sign-in page: open the tutor once, not again on a refresh)
+    if (asked.get("kyro") === "1") { history.replaceState(null, "", `${location.pathname}#lang=${lang}&course=${slug}`); learnWithTutor(); }
   })();
   window.addEventListener("hashchange", () => location.reload());
 })();

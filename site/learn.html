@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Koach Learn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <style>
     body { padding-bottom: 32px; }
@@ -34,12 +37,9 @@
       #tutor, #tutor.big { inset-inline: auto 0; top: 0; height: 100dvh; width: 440px; border-top: 0; border-inline-start: 3px solid var(--brand); }
       #tutor.big { width: 100%; }
       body.with-kyro { padding-bottom: 32px; padding-inline-end: 440px; }
-      body.buying #tutor { width: 100%; }
     }
     /* Kyro not answering: the panel shrinks to the warning, and the lesson has the screen */
     #tutor.down, #tutor.down.big { height: auto; padding-bottom: 14px; } #tutor.down #frame, #tutor.down #bigger { display: none; }
-    body.buying #tutor { height: 100dvh; }
-    body.buying #bigger { display: none; }
     .bar { display: flex; gap: 10px; align-items: center; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid var(--line); }
     #kyroState { padding: 16px; margin: 0; }
     #kyroRetry { margin: 0 16px; align-self: flex-start; }
@@ -54,6 +54,7 @@
   <main class="class">
     <h1 id="name"></h1>
     <button type="button" id="openKyro"></button>
+    <p id="tutorNote" role="status"></p>
     <article id="lesson"></article>
   </main>
   <section id="tutor" hidden>

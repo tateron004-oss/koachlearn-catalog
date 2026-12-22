@@ -84,8 +84,8 @@
     const total = 50 * list.course1 + 10 * Math.round(list.course1 / 2);
     $("example").textContent = W.example.replace("{total}", money(total, currency));
     $("pay").textContent = W.pay;
-    $("buy").textContent = W.buy || "Buy with Kyro";
-    $("buy").href = `learn.html#lang=${state.lang}&buy=1`;
+    $("buy").textContent = W.buy || "Buy a course";
+    $("buy").href = `account.html#lang=${state.lang}&buy=1`;
     writeHash();
   }
 
