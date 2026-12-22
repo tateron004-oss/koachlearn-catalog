@@ -46,6 +46,10 @@ html[dir="rtl"] #q { padding: 12px 14px 12px 44px; }
 .card .learn { font-size: 14px; color: var(--muted); margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .card .learn b { color: var(--ink); font-weight: 600; }
 .card .desc { font-size: 14px; margin: 0; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.card .badge { display: inline-block; margin-inline-start: 6px; padding: 2px 8px; border-radius: 999px; background: #e8f3ec; color: #1d5c34; font-weight: 700; font-size: 12px; }
+.card .facts { font-size: 13px; margin: 0; color: var(--ink); }
+.band { margin: 0 0 12px; font-size: 15px; }
+.band a { color: var(--brand); font-weight: 600; text-underline-offset: 2px; }
 .card .also { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: baseline; }
 .card .also a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
 .card .actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; }

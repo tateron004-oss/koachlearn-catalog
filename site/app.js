@@ -4,6 +4,8 @@
   // Kyro, the voice assistant, can teach a course alongside it, lesson by lesson, from the course itself (its study pack: packs/<lang>/<course>.json)
   const KYRO = "https://nexus-genesis-certified.onrender.com/";
   const PAGE = 24;
+  // The courses Kyro's "help me choose" quiz starts a new learner on (agrinexus nexus/knowledge/course-choice.js, the first three of each kind of work): they get a "Start here" mark. Change both together.
+  const STARTERS = new Set(["agri-soil-health", "agri-staple-crop-husbandry", "agri-livestock-health", "customer-service-excellence", "bookkeeping-basics", "time-management-goals", "resume-linkedin-interviews", "workplace-rights-professionalism", "everyday-math", "lead-managing-teams", "lead-coaching-mentoring", "nonprofit-volunteer-management", "basic-computer-skills", "smartphone-tablet", "internet-basics", "youth-what-is-ai", "youth-first-job", "youth-college-or-trade"]);
   const LANGS = window.KL_LANGS, TEXT = window.KL_TEXT, CATS = window.KL_CATS;
   const byCode = Object.fromEntries(LANGS.map(l => [l.code, l]));
   const $ = id => document.getElementById(id);
@@ -63,6 +65,10 @@
     // (someone who lost work or is changing careers: the same, with Kyro's skills-for-work path; skills only, never a job promise)
     $("career").textContent = t("career");
     $("career").href = `${KYRO}?career=${state.lang}`;
+    // what a course costs and gives, said once for the whole list (the amounts are the prices page's: from $9 is its lowest course price; change both together)
+    $("bandText").textContent = t("band");
+    $("bandLink").textContent = t("bandLink");
+    $("bandLink").href = `prices.html#lang=${state.lang}`;
     $("langLabel").textContent = t("change");
     $("q").placeholder = t("search");
     $("q").setAttribute("aria-label", t("search"));
@@ -160,10 +166,11 @@
   function card(c) {
     const also = c.o ? LANGS.filter(l => c.o[l.code]).map(l => `<a href="#lang=${l.code}&c=${c.o[l.code]}" data-go="${l.code}" data-id="${c.o[l.code]}" lang="${l.code}">${esc(l.name)}</a>`).join("") : "";
     return `<article class="card${state.focus === c.i ? " hl" : ""}" data-id="${c.i}">
-      <div class="cat">${esc((!state.cat && c.cats ? c.cats : [c.c]).map(catName).join(" · "))}</div>
+      <div class="cat">${esc((!state.cat && c.cats ? c.cats : [c.c]).map(catName).join(" · "))}${STARTERS.has(c.g) ? ` <span class="badge">${esc(t("starter"))}</span>` : ""}</div>
       <h2>${esc(c.n)}</h2>
       ${c.s ? `<p class="learn"><b>${esc(t("learn"))}:</b> ${esc(c.s)}</p>` : ""}
       ${c.d ? `<p class="desc">${esc(c.d)}</p>` : ""}
+      <p class="facts">${esc(t("facts"))}</p>
       ${also ? `<div class="also"><span>${esc(t("alsoIn"))}:</span>${also}</div>` : ""}
       <div class="actions">${c.g ? `<a class="go" href="${KYRO}?study=${state.lang}:${encodeURIComponent(c.g)}" target="_blank" rel="noopener">${esc(t("study"))}</a><a class="kyro" href="${SIGNIN}" target="_blank" rel="noopener">${esc(t("onSite"))}</a>` : `<a class="go" href="${SIGNIN}" target="_blank" rel="noopener">${esc(t("start"))}</a>`}</div>
     </article>`;
