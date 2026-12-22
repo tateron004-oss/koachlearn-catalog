@@ -4,8 +4,8 @@
   // Kyro, the voice assistant, can teach a course alongside it, lesson by lesson, from the course itself (its study pack: packs/<lang>/<course>.json)
   const KYRO = "https://nexus-genesis-certified.onrender.com/";
   const PAGE = 24;
-  // The courses Kyro's "help me choose" quiz starts a new learner on (agrinexus nexus/knowledge/course-choice.js, the first three of each kind of work): they get a "Start here" mark. Change both together.
-  const STARTERS = new Set(["agri-soil-health", "agri-staple-crop-husbandry", "agri-livestock-health", "customer-service-excellence", "bookkeeping-basics", "time-management-goals", "resume-linkedin-interviews", "workplace-rights-professionalism", "everyday-math", "lead-managing-teams", "lead-coaching-mentoring", "nonprofit-volunteer-management", "basic-computer-skills", "smartphone-tablet", "internet-basics", "youth-what-is-ai", "youth-first-job", "youth-college-or-trade"]);
+  // The courses a new learner starts with get a "Start here" mark. The ONE list lives in starters.json (also read by Kyro's "help me choose" quiz and the koachlearn.com category pages); if it cannot be read, no course is marked.
+  let STARTERS = new Set();
   const LANGS = window.KL_LANGS, TEXT = window.KL_TEXT, CATS = window.KL_CATS;
   const byCode = Object.fromEntries(LANGS.map(l => [l.code, l]));
   const $ = id => document.getElementById(id);
@@ -207,6 +207,7 @@
 
   (async () => {
     try { meta = await (await fetch("data/meta.json", { cache: "no-cache" })).json(); } catch (_) { meta = null; }
+    try { const body = await (await fetch("starters.json", { cache: "no-cache" })).json(); STARTERS = new Set(Object.values((body && body.start) || {}).flat().filter(slug => typeof slug === "string")); } catch (_) { /* no marks */ }
     fillLangSelect();
     readHash();
     if (!state.lang) { const saved = (store.get("lang") || store.get("kl-cat-lang")); if (saved && byCode[saved]) state.lang = saved; }
