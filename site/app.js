@@ -3,6 +3,8 @@
   const SIGNIN = "https://www.dashboard.koachlearn.com";
   // Kyro, the voice assistant, can teach a course alongside it, lesson by lesson, from the course itself (its study pack: packs/<lang>/<course>.json)
   const PAGE = 24;
+  // a learner whose organization gave them a team code (the same words as on the sign-in page, account.js)
+  const TEAM = {"en":"I have a team code","es":"Tengo un código de equipo","fr":"J’ai un code d’équipe","pt":"Tenho um código de equipe","sw":"Nina msimbo wa timu","ha":"Ina da lambar ƙungiya","yo":"Mo ní kóòdù ẹgbẹ́","ig":"Enwere m koodu otu","ar":"لديّ رمز فريق","am":"የቡድን ኮድ አለኝ"};
   // The courses a new learner starts with get a "Start here" mark. The ONE list lives in starters.json (also read by Kyro's "help me choose" quiz and the koachlearn.com category pages); if it cannot be read, no course is marked.
   let STARTERS = new Set();
   const LANGS = window.KL_LANGS, TEXT = window.KL_TEXT, CATS = window.KL_CATS;
@@ -65,6 +67,8 @@
     $("bandText").textContent = t("band");
     $("bandLink").textContent = t("bandLink");
     $("bandLink").href = `prices.html#lang=${state.lang}`;
+    $("team").textContent = TEAM[state.lang] || TEAM.en;
+    $("team").href = `account.html#lang=${state.lang}&team=1`;
     $("langLabel").textContent = t("change");
     $("q").placeholder = t("search");
     $("q").setAttribute("aria-label", t("search"));
