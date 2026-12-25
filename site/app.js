@@ -61,7 +61,7 @@
     // (someone who does not know which course to take, or who lost work or is changing careers, is asked a few questions on this page: chat.js. Browsing never goes to Kyro, which only teaches.)
     $("pick").textContent = t("pick");
     $("career").textContent = t("career");
-    // what a course costs and gives, said once for the whole list (the amounts are the prices page's: from $9 is its lowest course price; change both together)
+    // what a course costs and gives, said once for the whole list (the amounts are the prices page's: from $10 is its lowest course price; change both together)
     $("bandText").textContent = t("band");
     $("bandLink").textContent = t("bandLink");
     $("bandLink").href = `prices.html#lang=${state.lang}`;
