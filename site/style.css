@@ -105,3 +105,4 @@ html[dir="rtl"] #q { padding: 12px 14px 12px 44px; }
 .pick.career { margin-top: -6px; background: #1f2a44; }
 button.pick { border: 0; cursor: pointer; font-family: inherit; font-size: inherit; text-align: start; }
 body { padding-bottom: 72px; } /* room for the helper's button */
+.teamlink { display: block; width: fit-content; margin: 10px auto; min-height: 44px; line-height: 44px; font-weight: 700; color: var(--ink); text-decoration: underline; }
