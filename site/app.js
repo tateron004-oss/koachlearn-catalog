@@ -1,6 +1,6 @@
 // Language-first Koach Learn catalogue. Reads data/<lang>.json (built from Koach Learn's public course list).
 (() => {
-  const SIGNIN = "https://www.dashboard.koachlearn.com";
+  const SIGNIN = "account.html"; // Koach Learn's own sign-in (27 December 2026)
   // Kyro, the voice assistant, can teach a course alongside it, lesson by lesson, from the course itself (its study pack: packs/<lang>/<course>.json)
   const PAGE = 24;
   // a learner whose organization gave them a team code (the same words as on the sign-in page, account.js)
@@ -172,7 +172,7 @@
       ${c.d ? `<p class="desc">${esc(c.d)}</p>` : ""}
       <p class="facts">${esc(t("facts"))}</p>
       ${also ? `<div class="also"><span>${esc(t("alsoIn"))}:</span>${also}</div>` : ""}
-      <div class="actions">${c.g ? `<a class="go" href="learn.html#lang=${state.lang}&course=${encodeURIComponent(c.g)}">${esc(t("study"))}</a><a class="kyro" href="${SIGNIN}" target="_blank" rel="noopener">${esc(t("onSite"))}</a>` : `<a class="go" href="${SIGNIN}" target="_blank" rel="noopener">${esc(t("start"))}</a>`}</div>
+      <div class="actions">${c.g ? `<a class="go" href="learn.html#lang=${state.lang}&course=${encodeURIComponent(c.g)}">${esc(t("study"))}</a>` : `<a class="go" href="${SIGNIN}">${esc(t("start"))}</a>`}</div>
     </article>`;
   }
 
