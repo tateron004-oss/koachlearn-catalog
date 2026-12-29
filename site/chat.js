@@ -16,7 +16,7 @@
 
   const script = name => new Promise(done => { const s = document.createElement("script"); s.src = BASE + name; s.onload = s.onerror = () => done(); document.head.appendChild(s); });
   let ready = null;
-  const load = () => (ready = ready || Promise.all([window.KL_TEXT ? null : script("i18n.js"), window.KL_CHAT_TEXT ? null : script("chat-text.js")]));
+  const load = () => (ready = ready || Promise.all([window.KL_TEXT ? null : script("i18n.js"), window.KL_CHAT_TEXT ? null : script("chat-text.js?v=2")]));
   const json = (cache => url => (cache[url] = cache[url] || fetch(BASE + url, { cache: "no-cache" }).then(r => (r.ok ? r.json() : null)).catch(() => null)))({});
 
   let lang = "en", flow = null, box, log, input, launcher, shownFor = null;
@@ -83,11 +83,12 @@
   .klh a.klh-link,.klh a.klh-course{display:block;margin-top:8px;color:#c81e1e;font-weight:700;text-underline-offset:2px}
   .klh a.klh-course{background:#fff;border:1px solid #e7e1d4;border-radius:12px;padding:10px 12px;margin:0;text-decoration:none}
   .klh-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .klh-big{flex-direction:column}.klh-big .klh-chip{width:100%;font-size:16px;text-align:center;min-height:48px}
   .klh-chip{font:600 14px/1.3 inherit;font-family:inherit;background:#fff;color:#c81e1e;border:2px solid #c81e1e;border-radius:999px;padding:8px 12px;cursor:pointer;min-height:40px;text-align:start}
   .klh-form{display:flex;gap:8px;padding:10px;border-top:1px solid #e7e1d4;background:#fff}
   .klh-form input{flex:1;min-width:0;font:16px inherit;font-family:inherit;padding:10px 12px;border:1px solid #e7e1d4;border-radius:10px;color:#1d1d1f;background:#fff}
   .klh-form button{font:700 14px inherit;font-family:inherit;background:#c81e1e;color:#fff;border:0;border-radius:10px;padding:0 14px;cursor:pointer;min-height:44px}
-  @media (max-width:520px){.klh{inset-inline:0;bottom:0;width:100%;height:92dvh;border-radius:18px 18px 0 0}}`;
+  @media (max-width:520px){.klh{inset-inline:0;bottom:0;width:100%;height:92dvh;border-radius:18px 18px 0 0}.klh.klh-auto{height:60dvh}}`;
 
   const end = () => { log.scrollTop = log.scrollHeight; };
   function add(html, who = "bot") {
@@ -95,10 +96,10 @@
     d.className = `klh-${who}`; d.innerHTML = html; log.appendChild(d); end();
     return d;
   }
-  function chips(list) {
+  function chips(list, big) {
     log.querySelectorAll(".klh-chips").forEach(n => n.remove()); // only the latest choices can be tapped
     const d = document.createElement("div");
-    d.className = "klh-chips";
+    d.className = big ? "klh-chips klh-big" : "klh-chips";
     for (const [label, run] of list) {
       const b = document.createElement("button");
       b.type = "button"; b.className = "klh-chip"; b.textContent = label;
@@ -109,7 +110,9 @@
   }
   const TOPICS = ["choose", "career", "price", "how", "cert", "account", "lang", "org", "biz", "contact"];
   const LABEL = { choose: "c_choose", career: "c_career", price: "c_prices", how: "c_how", cert: "c_cert", account: "c_account", lang: "c_lang", org: "c_org", biz: "c_biz", contact: "c_contact" };
-  const menu = () => chips(TOPICS.map(id => [T(LABEL[id]), () => answer(id)]));
+  // the opening is a few big choices; everything else is one tap further, under "Something else" (owner, 28 December 2026)
+  const rest = () => chips(TOPICS.filter(id => id !== "choose" && id !== "biz").map(id => [T(LABEL[id]), () => answer(id)]));
+  const menu = () => chips([[T("c_choose"), () => answer("choose")], [T("c_all"), () => { toggle(false); location.href = `${BASE}#lang=${lang}`; }], [T("c_biz"), () => answer("biz")], [T("c_else"), rest]], true);
   const again = () => chips([[T("restart"), () => { flow = null; add(esc(T("greet"))); menu(); }], [T("c_contact"), () => answer("contact")]]);
   const link = (href, text, outside) => `<a class="klh-link" href="${esc(href)}"${outside ? ' target="_blank" rel="noopener"' : ""}>${esc(text)}</a>`;
 
@@ -191,13 +194,22 @@
     box.querySelector(".klh-form button").textContent = T("send");
   }
   function begin() { shownFor = lang; flow = null; log.innerHTML = ""; add(esc(T("greet"))); menu(); }
-  function toggle(open, start) {
+  function toggle(open, start, quiet) {
     box.hidden = !open; launcher.hidden = open;
+    box.classList.toggle("klh-auto", Boolean(quiet));
     if (!open) return;
     words();
     if (shownFor !== lang) begin();
     if (start) { add(esc(T(LABEL[start])), "me"); log.querySelectorAll(".klh-chips").forEach(n => n.remove()); answer(start); }
-    else input.focus({ preventScroll: true });
+    else if (!quiet) input.focus({ preventScroll: true });
+    else log.scrollTop = 0; // opened by itself: the greeting is read first, and no phone keyboard comes up
+  }
+
+  // Opens by itself when someone arrives on the home page (owner, 28 December 2026: "add the chatbots so they open up when you go the koachlearn"). Once a visit: closed stays closed.
+  function greet() {
+    if (location.pathname !== "/" && location.pathname !== "/index.html") return;
+    try { if (sessionStorage.getItem("kl-chat-greeted")) return; sessionStorage.setItem("kl-chat-greeted", "1"); } catch (_) { return; }
+    if (box.hidden) toggle(true, undefined, true);
   }
 
   function build() {
@@ -210,13 +222,16 @@
     launcher.addEventListener("click", () => toggle(true));
     box.querySelector(".klh-x").addEventListener("click", () => toggle(false));
     box.addEventListener("keydown", e => { if (e.key === "Escape") toggle(false); });
+    // opened by itself it is half height on a phone, so the page still shows; the first tap or typing inside makes it full height
+    const full = () => box.classList.remove("klh-auto");
+    box.addEventListener("click", full); box.addEventListener("focusin", e => { if (e.target === input) full(); });
     box.querySelector("form").addEventListener("submit", e => { e.preventDefault(); const value = input.value.trim(); if (!value) return; input.value = ""; typed(value); });
     words();
     // the page's language menu moves the helper with it
     new MutationObserver(() => { if (pickLang() === lang) return; words(); if (!box.hidden) begin(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   }
 
-  const built = load().then(() => { if (window.KL_CHAT_TEXT) build(); });
+  const built = load().then(() => { if (window.KL_CHAT_TEXT) { build(); greet(); } });
   // open("choose") or open("career") starts that list of questions; open() just opens the helper
   window.KL_CHAT = { open: start => built.then(() => { if (box) toggle(true, start); }) };
   // any button or link on a page marked data-ask opens the helper (data-ask="choose" starts that list of questions)
