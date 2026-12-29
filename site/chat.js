@@ -16,7 +16,7 @@
 
   const script = name => new Promise(done => { const s = document.createElement("script"); s.src = BASE + name; s.onload = s.onerror = () => done(); document.head.appendChild(s); });
   let ready = null;
-  const load = () => (ready = ready || Promise.all([window.KL_TEXT ? null : script("i18n.js"), window.KL_CHAT_TEXT ? null : script("chat-text.js?v=2")]));
+  const load = () => (ready = ready || Promise.all([window.KL_TEXT ? null : script("i18n.js"), window.KL_CHAT_TEXT ? null : script("chat-text.js?v=3")]));
   const json = (cache => url => (cache[url] = cache[url] || fetch(BASE + url, { cache: "no-cache" }).then(r => (r.ok ? r.json() : null)).catch(() => null)))({});
 
   let lang = "en", flow = null, box, log, input, launcher, shownFor = null;
