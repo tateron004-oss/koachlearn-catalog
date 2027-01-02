@@ -71,6 +71,7 @@
       shown.addEventListener("error", () => shown.remove()); // (a picture that does not arrive leaves the words as they were)
       text.insertBefore(shown, teaching[i] || null);
     }));
+    if (pictures.length) { const by = el("a", "📷 Pexels", "credit"); by.href = "https://www.pexels.com"; by.target = "_blank"; by.rel = "noopener"; text.append(by); }
     return text;
   }
 
