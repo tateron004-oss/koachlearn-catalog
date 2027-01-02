@@ -237,7 +237,13 @@
     });
     screen(T.choose, me.name ? note(T.hello.replace("{name}", me.name)) : null, message ? note(message) : null, ...cards, wrong, note(T.safe), teamButton(me), signOut());
   }
-  const signOut = () => button(T.out, async () => { keep.drop("kl-team"); await ask("POST", "/api/koachlearn/signout", {}); startScreen(); }, "plain");
+  // (owner, 1 January 2027) Only a sign-out the server has confirmed shows as signed out: on a shared computer a lost signal must not look like it worked.
+  const signOut = () => button(T.out, async () => {
+    screen(T.wait);
+    const r = await ask("POST", "/api/koachlearn/signout", {});
+    if (r.status !== 200) return screen(T.eBusy, signOut()); // still signed in: say so, and offer it again
+    keep.drop("kl-team"); startScreen();
+  }, "plain");
   const troubleScreen = () => screen(T.eBusy, button(T.again, () => next()), link(course ? T.back : T.all, lessonPage(), "big second"));
   const doneScreen = (title, me) => screen(title, link(course ? T.learn : T.find, course ? `${lessonPage()}&kyro=1` : lessonPage()), me && me.name ? note(T.hello.replace("{name}", me.name)) : null, teamButton(me), signOut());
 
