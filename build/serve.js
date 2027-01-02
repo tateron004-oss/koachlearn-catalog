@@ -1,7 +1,7 @@
 // Tiny local server for previewing the catalogue: node koachlearn-catalog/build/serve.js  -> http://localhost:4318
 const http = require("http"), fs = require("fs"), path = require("path");
 const ROOT = path.join(__dirname, "..", "site");
-const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".jpg": "image/jpeg", ".mp4": "video/mp4", ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8" };
 http.createServer((req, res) => {
   const p = decodeURIComponent(req.url.split("?")[0]);
   const f = path.join(ROOT, p === "/" ? "index.html" : p);

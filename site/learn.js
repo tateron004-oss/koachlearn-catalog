@@ -58,6 +58,22 @@
     return undefined;
   }
 
+  // ---- pictures beside the words (owner, 1 January 2027: "words with images and videos remove learning barrier") ----
+  // media/<course>.json: for each lesson, its pictures in the order the lesson teaches them. A course without that file simply reads as before.
+  let media = [];
+  function illustrate(text, pictures, title) {
+    // (the first three lines are "Lesson 1 of 6", the goal and what it builds toward: each picture goes before one of the paragraphs that teach)
+    const teaching = [...text.children].slice(3).filter(node => node.tagName === "P" && !node.classList.contains("sub"));
+    pictures.forEach((files, i) => files.forEach(file => {
+      const film = /\.mp4$/.test(file), shown = el(film ? "video" : "img", null, "art");
+      if (film) { shown.muted = shown.loop = shown.autoplay = shown.playsInline = shown.controls = true; shown.setAttribute("aria-label", title); } else { shown.alt = title; shown.loading = i ? "lazy" : "eager"; }
+      shown.width = 640; shown.height = 360; shown.src = file;
+      shown.addEventListener("error", () => shown.remove()); // (a picture that does not arrive leaves the words as they were)
+      text.insertBefore(shown, teaching[i] || null);
+    }));
+    return text;
+  }
+
   // ---- one lesson ----
   function question(q, n) {
     const box = el("fieldset", null, "q");
@@ -100,7 +116,7 @@
     body.append(el("h2", lesson.title));
     const hear = el("button", T.listen, "listen"); hear.type = "button"; hear.id = "listen"; hear.addEventListener("click", listen);
     body.append(hear);
-    body.append(lessonText(lesson.text));
+    body.append(illustrate(lessonText(lesson.text), media[at] || [], lesson.title));
     if (lesson.check && lesson.check.length) { body.append(el("h3", T.check)); lesson.check.forEach((q, i) => body.append(question(q, i + 1))); }
     const nav = el("div", null, "nav");
     if (at > 0) { const b = el("button", T.prev, "plain"); b.type = "button"; b.addEventListener("click", () => show(at - 1, true)); nav.append(b); }
@@ -158,8 +174,10 @@
     $("closeKyro").textContent = T.close; $("closeKyro").addEventListener("click", closeKyro);
     $("kyroRetry").textContent = T.retry; $("kyroRetry").addEventListener("click", openKyro);
     let pack = null;
+    const art = slug ? fetch(`media/${slug}.json`, { cache: "no-cache" }).then(r => (r.ok ? r.json() : null)).then(j => (Array.isArray(j?.lessons) ? j.lessons : [])).catch(() => []) : Promise.resolve([]);
     try { if (slug) { const r = await fetch(`packs/${lang}/${slug}.json`, { cache: "no-cache" }); pack = r.ok ? await r.json() : null; } } catch (_) { pack = null; }
     if (pack) lessons = (pack.chapters || []).flatMap(c => (c.lessons || []).map(l => ({ chapter: c.name, ...l })));
+    media = await art;
     if (!lessons.length) { $("lesson").textContent = T.missing; $("openKyro").hidden = !slug; return; }
     document.title = `${pack.name} · Koach Learn`;
     $("name").textContent = pack.name;
